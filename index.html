@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Digital Banking | Coming Soon</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #07152f;
+    --blue: #1265d8;
+    --cyan: #23c8ef;
+    --gold: #f8c65b;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: white;
+    background: var(--navy);
+    overflow-x: hidden;
+}
+
+/* Background */
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 15% 20%, #124d91 0, transparent 38%),
+      radial-gradient(circle at 85% 75%, #064c75 0, transparent 38%),
+      linear-gradient(135deg, #061329, #0b2550 55%, #07152f);
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+/* Floating circles */
+.glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: -1;
+    opacity: .35;
+    animation: float 8s infinite alternate ease-in-out;
+}
+
+.glow.one {
+    width: 300px;
+    height: 300px;
+    background: #087bff;
+    top: 10%;
+    left: -100px;
+}
+
+.glow.two {
+    width: 350px;
+    height: 350px;
+    background: #00bcd4;
+    right: -120px;
+    bottom: 5%;
+}
+
+@keyframes float {
+    from { transform: translateY(-20px); }
+    to { transform: translateY(40px); }
+}
+
+/* Header */
+header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f9d36a, #e89b24);
+    display: grid;
+    place-items: center;
+    color: #092044;
+    font-size: 25px;
+    font-weight: 800;
+    box-shadow: 0 5px 25px rgba(248,198,91,.25);
+}
+
+.logo h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo span {
+    display: block;
+    color: #a9c7ec;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.header-tag {
+    color: #f8d477;
+    border: 1px solid rgba(248,198,91,.4);
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Main */
+main {
+    min-height: 83vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 65px 8%;
+}
+
+.hero {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c6eaff;
+    margin-bottom: 28px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #40e0a0;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #40e0a0;
+}
+
+h1 {
+    font-size: clamp(42px, 5.3vw, 70px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+h1 .highlight {
+    display: block;
+    background: linear-gradient(90deg, #f8d477, #ffffff, #54d9ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.description {
+    margin-top: 24px;
+    max-width: 550px;
+    color: #b8c9e3;
+    font-size: 17px;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.coming {
+    margin-top: 32px;
+    display: inline-block;
+    font-size: 14px;
+    letter-spacing: 5px;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.coming::after {
+    content: "";
+    display: block;
+    width: 80%;
+    height: 2px;
+    margin-top: 12px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 36px;
+}
+
+.btn {
+    padding: 15px 27px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-primary {
+    color: #092044;
+    background: linear-gradient(120deg, #f9d77b, #e9a82f);
+    box-shadow: 0 8px 25px rgba(248,198,91,.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(248,198,91,.35);
+}
+
+.btn-outline {
+    color: white;
+    border: 1px solid rgba(255,255,255,.3);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,.1);
+}
+
+/* Right banking illustration */
+.visual {
+    position: relative;
+    min-height: 420px;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(75,197,255,.2);
+    border-radius: 50%;
+    animation: rotate 25s linear infinite;
+}
+
+.orbit::before, .orbit::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #47d9ff;
+    box-shadow: 0 0 20px #47d9ff;
+}
+
+.orbit::before { top: 35px; left: 65px; }
+.orbit::after { bottom: 30px; right: 55px; }
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.bank-card {
+    width: 300px;
+    height: 190px;
+    position: relative;
+    padding: 25px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,
+        rgba(34,128,225,.85),
+        rgba(9,36,84,.95));
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow: 0 25px 70px rgba(0,0,0,.4),
+                inset 0 0 30px rgba(255,255,255,.08);
+    transform: rotate(-8deg);
+    animation: cardFloat 4s ease-in-out infinite alternate;
+    z-index: 2;
+}
+
+@keyframes cardFloat {
+    from { transform: rotate(-8deg) translateY(-8px); }
+    to { transform: rotate(-4deg) translateY(10px); }
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.chip {
+    margin-top: 27px;
+    width: 43px;
+    height: 32px;
+    background: linear-gradient(135deg, #ffe6a0, #c99b42);
+    border-radius: 7px;
+}
+
+.card-bottom {
+    position: absolute;
+    bottom: 23px;
+    left: 25px;
+    right: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-bottom strong {
+    font-size: 17px;
+}
+
+.card-bottom span {
+    font-size: 10px;
+    color: #d8eaff;
+}
+
+/* Floating labels */
+.float-box {
+    position: absolute;
+    padding: 14px 18px;
+    border-radius: 13px;
+    background: rgba(10,36,76,.85);
+    border: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    font-size: 12px;
+    z-index: 3;
+}
+
+.float-box strong {
+    display: block;
+    font-size: 15px;
+    margin-top: 5px;
+    color: #61d8ff;
+}
+
+.float-box.left {
+    left: -10px;
+    top: 75px;
+    animation: bob 4s infinite alternate;
+}
+
+.float-box.right {
+    right: -10px;
+    bottom: 70px;
+    animation: bob 5s infinite alternate-reverse;
+}
+
+@keyframes bob {
+    to { transform: translateY(-15px); }
+}
+
+/* Services */
+.services {
+    padding: 30px 8% 75px;
+    max-width: 1350px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 28px;
+}
+
+.section-title p {
+    margin-top: 9px;
+    color: #9fb7d7;
+    font-size: 14px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.service {
+    padding: 25px 20px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 15px;
+    background: rgba(255,255,255,.045);
+    backdrop-filter: blur(10px);
+    transition: .3s;
+}
+
+.service:hover {
+    transform: translateY(-7px);
+    background: rgba(35,135,220,.13);
+    border-color: rgba(73,195,255,.4);
+}
+
+.service-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+}
+
+.service h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.service p {
+    font-size: 12px;
+    color: #aabed8;
+    line-height: 1.7;
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #91a9c8;
+    font-size: 12px;
+    gap: 15px;
+}
+
+footer strong {
+    color: #f8d477;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .description { margin-left: auto; margin-right: auto; }
+    .cta { justify-content: center; }
+    .visual { min-height: 380px; }
+    .service-grid { grid-template-columns: repeat(2, 1fr); }
+    .coming::after { margin-left: auto; margin-right: auto; }
+}
+
+@media(max-width: 550px) {
+    header { padding: 17px 5%; }
+    .logo h2 { font-size: 16px; }
+    .logo-icon { width: 40px; height: 40px; }
+    .header-tag { font-size: 9px; padding: 8px 10px; }
+    main { padding: 55px 6% 35px; }
+    h1 { font-size: 43px; }
+    .description { font-size: 15px; }
+    .visual { min-height: 340px; }
+    .bank-card { width: 260px; height: 170px; }
+    .orbit { width: 280px; height: 280px; }
+    .float-box.left { left: -5px; }
+    .float-box.right { right: -5px; }
+    .service-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .service { padding: 18px 13px; }
+    .service h3 { font-size: 14px; }
+    footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">B</div>
+        <div>
+            <h2>BHARAT DIGITAL</h2>
+            <span>BANKING CSC CENTRE</span>
+        </div>
+    </div>
+    <div class="header-tag">✦ DIGITAL INDIA INITIATIVE</div>
+</header>
+
+<main>
+    <div class="hero">
+
+        <div class="hero-content">
+            <div class="eyebrow">
+                <span class="dot"></span>
+                SOMETHING BIG IS COMING
+            </div>
+
+            <h1>
+                Banking Made
+                <span class="highlight">Simple & Digital.</span>
+            </h1>
+
+            <p class="description">
+                Bringing banking and essential digital services closer
+                to you. Experience a smarter, simpler and more convenient
+                way to access digital banking services.
+            </p>
+
+            <div class="coming">COMING SOON</div>
+
+            <div class="cta">
+                <a href="mailto:info@yourdomain.com?subject=Launch%20Notification"
+                   class="btn btn-primary">
+                   Stay Connected →
+                </a>
+
+                <a href="#services" class="btn btn-outline">
+                   Explore Services
+                </a>
+            </div>
+        </div>
+
+        <div class="visual">
+
+            <div class="orbit"></div>
+
+            <div class="float-box left">
+                ⚡ Fast & Secure
+                <strong>Digital Banking</strong>
+            </div>
+
+            <div class="bank-card">
+                <div class="card-top">
+                    <span>BHARAT BANKING</span>
+                    <span>✦</span>
+                </div>
+
+                <div class="chip"></div>
+
+                <div class="card-bottom">
+                    <strong>Digital India</strong>
+                    <span>SECURE • SMART • SIMPLE</span>
+                </div>
+            </div>
+
+            <div class="float-box right">
+                ✓ Your Convenience
+                <strong>Our Priority</strong>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<section class="services" id="services">
+
+    <div class="section-title">
+        <h2>One Centre. Multiple Services.</h2>
+        <p>Your trusted destination for essential digital and financial services.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service">
+            <div class="service-icon">🏦</div>
+            <h3>Banking Services</h3>
+            <p>Access available banking and financial services with convenience.</p>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">💳</div>
+            <h3>AEPS Services</h3>
+            <p>Aadhaar-enabled banking services, subject to availability.</p>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">📱</div>
+            <h3>Digital Payments</h3>
+            <p>Convenient digital payment and transaction services.</p>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">📄</div>
+            <h3>Government Services</h3>
+            <p>Access eligible citizen and government-related digital services.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <div>© <span id="year"></span> <strong>Bharat Digital Banking CSC Centre</strong></div>
+    <div>Empowering India Through Digital Banking 🇮🇳</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
